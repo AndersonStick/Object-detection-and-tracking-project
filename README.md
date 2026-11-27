@@ -8,7 +8,7 @@
 
 The whole pipeline is in one notebook, [`notebooks/Vision_Project.ipynb`](notebooks/Vision_Project.ipynb), saved with all its outputs. It was run on Google Colab, with the data on Google Drive.
 
-**Report:** [`report/`](report/) (PDF to be added).
+**Report:** [VISION_Project.pdf](report/VISION_Project.pdf)
 
 ---
 
