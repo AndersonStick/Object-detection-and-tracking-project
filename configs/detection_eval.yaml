@@ -1,0 +1,17 @@
+# Unified detector evaluation (notebook Section 3.3, flag RECOMPUTE_EVAL).
+# Same code and the same ground truth for both detectors.
+ground_truth: "BeeDatasetFRCNN loader (four-point annotations -> enclosing box), pixels of the original image"
+predictions:
+  min_score: 0.001            # YOLOv8n: conf=0.001; Faster R-CNN: roi_heads.score_thresh=0.001
+  max_detections: 300         # YOLOv8n: max_det=300; Faster R-CNN: roi_heads.detections_per_img=300
+  yolo_imgsz: 640
+map:
+  library: "torchmetrics MeanAveragePrecision (COCO protocol, 101-point interpolation)"
+  max_detection_thresholds: [1, 10, 300]
+operating_point:              # precision / recall / F1 / TP / FP / FN
+  score_threshold: 0.25
+  iou_threshold: 0.5
+  matching: "greedy by decreasing score, at most one prediction per ground-truth box"
+timing: "mean time per image including image loading, after one warm-up image"
+selection_split: val
+final_split: test             # selected detector only

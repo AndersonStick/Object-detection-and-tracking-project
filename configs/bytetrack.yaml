@@ -1,0 +1,11 @@
+# ByteTrack (ultralytics==8.4.220 BYTETracker), notebook Section 4.3.
+# Ultralytics cfg/trackers/bytetrack.yaml updated with track_high_thresh=TRACK_SCORE, track_low_thresh=DET_MIN_SCORE,
+# new_track_thresh=TRACK_SCORE, track_buffer=TRACK_MEMORY. Values as printed by the notebook:
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.8
+fuse_score: True
+# Input: every Faster R-CNN detection with score >= 0.10 (two-stage association)

@@ -1,0 +1,5 @@
+Model,Subset,Precision,Recall,F1,TP,FP,FN
+YOLOv8n,tiled,0.8702,0.8062,0.8369,1414,211,340
+YOLOv8n,continuous,0.9247,0.9129,0.9188,4089,333,390
+Faster R-CNN,tiled,0.7770,0.8723,0.8219,1530,439,224
+Faster R-CNN,continuous,0.9714,0.9413,0.9561,4216,124,263

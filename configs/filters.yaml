@@ -1,0 +1,38 @@
+# Preprocessing filters (notebook Section 2). Applied to grayscale images by filter_split(); labels copied unchanged.
+# folder = dataset folder under Output/ ; run = YOLOv8n run folder under Output/
+filters:
+  original:      {folder: split, run: YOLO_Original/train_original}
+  clahe:         {folder: split_clahe, run: YOLO_CLAHE/train_restarted, clipLimit: 1.5, tileGridSize: [8, 8]}
+  gaussian:      {folder: split_gaussian, run: YOLO_Gaussian/train_gaussian, ksize: [5, 5], sigmaX: 0}
+  mean:          {folder: split_mean, run: YOLO_Mean/train_mean, ksize: [5, 5]}
+  laplacian:     {folder: split_laplacian, run: YOLO_Laplacian/train_laplacian, formula: "I - 0.2 * Laplacian(I)", laplacian_ksize: 3}
+  bilateral:     {folder: split_bilateral, run: YOLO_Bilateral/train_bilateral, d: 9, sigmaColor: 75, sigmaSpace: 75}
+  clahe_unsharp: {folder: split_clahe_unsharp, run: YOLO_Custom/train_clahe_unsharp, clahe_clipLimit: 2.0,
+                  clahe_tileGridSize: [8, 8], unsharp: "1.5 * C - 0.5 * GaussianBlur(C, sigma=2.0)"}
+  gamma:         {folder: split_gamma, run: YOLO_Gamma/train_gamma, gamma: 0.8, lut: "255 * (i / 255) ** (1 / gamma)"}
+  heat:          {folder: split_heat, run: YOLO_Heat/train_heat, colormap: COLORMAP_HOT, heat_weight: 0.8, gray_weight: 0.2}
+  morph:         {folder: split_morph, run: YOLO_Morph/train_morph, formula: "I + tophat(I) - blackhat(I)",
+                  kernel: ellipse, ksize: [5, 5]}
+  edge:          {folder: split_edge, run: YOLO_Edge/train_edge, canny_threshold1: 100, canny_threshold2: 200}
+  otsu:          {folder: split_otsu, run: YOLO_Otsu/train_otsu, threshold: "THRESH_BINARY + THRESH_OTSU"}
+  invert:        {folder: split_invert, run: YOLO_Invert/train_invert, op: bitwise_not}
+  histeq:        {folder: split_histeq, run: YOLO_HistEq/train_histeq, op: equalizeHist}
+  grad:          {folder: split_grad, run: YOLO_Grad/train_grad, op: MORPH_GRADIENT, kernel: ellipse, ksize: [3, 3]}
+  dog:           {folder: split_dog, run: YOLO_DoG/train_dog, small_ksize: [3, 3], large_ksize: [15, 15], normalize: "minmax 0-255"}
+  nlm:           {folder: split_nlm, run: YOLO_NLM/train_nlm, h: 10, templateWindowSize: 7, searchWindowSize: 21}
+  hdr:           {folder: split_hdr, run: YOLO_HDR/train_hdr, method: MergeMertens, exposure_exponents: [2.5, 1.0, 0.4]}
+  fft:           {folder: split_fft, run: YOLO_FFT/train_fft, low_frequency_block: "40 x 40 (r = 20)", normalize: "minmax 0-255"}
+  poster:        {folder: split_poster, run: YOLO_Poster/train_poster, levels: 4, formula: "(I // 64) * 64 + 32"}
+  augmented:     {folder: split, run: YOLO_Augmented/train_augmented,
+                  note: "original images + augmentation overrides of configs/yolov8n_train.yaml"}
+
+# Display-only parameter sweeps (Sections 2.2 and 2.3), not used for training
+display_only:
+  clahe_clip_limits: [1.4, 1.45, 1.5, 1.55]
+  gaussian:
+    - {ksize: [3, 3], sigma: 0}
+    - {ksize: [5, 5], sigma: 0}
+    - {ksize: [7, 7], sigma: 0}
+    - {ksize: [5, 5], sigma: 2.5}
+
+selected: original            # decision of Section 2.7

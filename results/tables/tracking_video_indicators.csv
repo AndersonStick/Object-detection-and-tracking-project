@@ -1,0 +1,13 @@
+Indicator,DeepSORT,ByteTrack
+Identities,1074,1510
+Mean track length (frames),295.2,211.5
+Median track length (frames),97,38
+Tracks < 15 frames (%),22.3,34.5
+Tracked boxes per frame,177.3,178.6
+Confident detections tracked (%),98.5,98.6
+Low-score detections recovered,0,2022
+Probable fragmentations,432,847
+Tracker (ms/frame),9655.7,26.3
+Timing device,CPU,CPU
+Tracker FPS,0.1,38.0
+Pipeline FPS (detector + tracker),0.1,0.1

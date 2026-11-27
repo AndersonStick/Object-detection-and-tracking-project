@@ -1,0 +1,14 @@
+# DeepSORT (deep-sort-realtime==1.3.2), notebook Section 4.2
+# DeepSort(max_age=TRACK_MEMORY, n_init=3, max_iou_distance=0.7, max_cosine_distance=0.2, nn_budget=100,
+#          embedder='mobilenet', half=(device.type == 'cuda'), bgr=True, embedder_gpu=(device.type == 'cuda'))
+max_age: 30                   # = TRACK_MEMORY
+n_init: 3
+max_iou_distance: 0.7         # i.e. IoU >= 0.3 in the IoU association stage
+max_cosine_distance: 0.2
+nn_budget: 100
+embedder: mobilenet           # MobileNetV2, ImageNet weights
+half: true                    # only when running on CUDA
+embedder_gpu: true            # only when running on CUDA
+bgr: true
+input_detections: "score >= 0.25 (TRACK_SCORE)"
+reported_tracks: "confirmed and matched in the current frame (time_since_update == 0)"

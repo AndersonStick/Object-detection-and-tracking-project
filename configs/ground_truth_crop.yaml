@@ -1,0 +1,26 @@
+# Ground truth with identities on a crop of the annotated continuous sequence (notebook Section 4.7.3)
+sequence: Dataset/continuous_bee_dataset   # 305 consecutive images, 1920 x 1200 px
+identity_linking:
+  LINK_MAX: 0.5               # max displacement between consecutive images, in box diagonals (Hungarian on centre distance)
+  GAP_MAX: 3                  # an identity may be missing from up to 3 images; its box is linearly interpolated
+  gap_cost: 0.05              # added per missing image: prefers identities present in the previous image
+  motion_model: "constant velocity, smoothed 0.5 / 0.5"
+annotation_cleaning:
+  MIN_SIDE: 8                 # boxes thinner than 8 px ignored (slivers at the image border)
+  DUP_IOU: 0.5                # two boxes of the same image with IoU > 0.5 = the same bee annotated twice
+crop_selection:
+  CROP_SIZES: [400, 480, 560] # candidate square windows (px)
+  CROP_BEES: [10, 15]         # wanted mean number of bees in the window
+  CELL: 40                    # grid cell (px) for the count / movement sums
+  criterion: "largest movement among the windows with 10-15 bees on average (automatic identities, before fixes)"
+  CROP_OVERRIDE: null
+  selected_crop: {x0: 1200, y0: 640, x1: 1760, y1: 1200, size: 560}   # printed by the notebook
+  context_margin: "1.5 median box diagonals around the crop (boxes in crop + margin are given to the trackers)"
+GT_ID_FIXES: []               # manual merge / split / swap corrections (none applied)
+evaluation:
+  region: "boxes whose centre lies in the crop"
+  detection_inputs: ["Faster R-CNN (same settings as on the video)", "annotated boxes (oracle, score 1.0)"]
+  trackers: "same settings as configs/deepsort.yaml and configs/bytetrack.yaml"
+  hota: "TrackEval algorithm re-implemented, alpha = 0.05 ... 0.95"
+  clear_mot_identity: "motmetrics, match when IoU >= 0.5"
+outputs: "Output/Tracking/ContinuousCrop/{gt_crop.txt, crop_ground_truth.mp4, events_to_check.csv, tracking_metrics_crop.csv}"

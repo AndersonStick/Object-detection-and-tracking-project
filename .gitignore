@@ -1,0 +1,42 @@
+# Model weights and checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+weights/
+checkpoints/
+
+# Videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Datasets and pipeline outputs (kept on Google Drive, see README)
+Dataset/
+Output/
+datasets/
+split/
+split_*/
+runs/
+Project_VISION_results/
+Project_VISION_results_*/
+Tracking/
+
+# Drive / Colab caches
+.ipynb_checkpoints/
+.config/
+sample_data/
+drive/
+
+# Course material (not part of the deliverable)
+Project VISION instructions.pdf
+OBJECT TRACKING presentation.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env

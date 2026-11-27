@@ -1,0 +1,30 @@
+# YOLOv8n training (notebook Sections 2.4 and 3.1). Same settings for the 21 preprocessing runs.
+# Call: YOLO('yolov8n.pt').train(data=<dataset yaml>, epochs=10, imgsz=640, project=..., name=..., exist_ok=True)
+# Every argument not passed in this call keeps its Ultralytics default (ultralytics==8.4.220).
+model: yolov8n.pt             # COCO pre-trained weights
+data: configs/dataset_yolo.yaml
+epochs: 10
+imgsz: 640                    # letterbox 640 x 640
+batch: 16                     # Ultralytics default (not passed)
+optimizer: auto               # Ultralytics default (not passed): Ultralytics picks the optimiser and learning rate
+lr0: 0.01                     # Ultralytics default (not passed); with optimizer=auto the effective value is set by Ultralytics,
+                              # see Output/YOLO_Original/train_original/args.yaml and the training log on Drive
+pretrained: true
+
+# Data-augmentation run (Section 2.4.6): original images + these overrides
+augmented_run_overrides:
+  degrees: 15.0
+  translate: 0.1
+  scale: 0.5
+  shear: 2.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  fliplr: 0.5
+  flipud: 0.2
+  mosaic: 1.0
+  mixup: 0.1
+
+# Outputs on Drive: Output/YOLO_<Filter>/train_<filter>/{results.csv, results.png, weights/best.pt}
+# Comparison metric (Section 2.5): validation metrics of the epoch with the highest mAP50-95 in results.csv
+checkpoint_used: Output/YOLO_Original/train_original/weights/best.pt   # baseline compared in Section 3

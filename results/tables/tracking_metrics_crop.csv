@@ -1,0 +1,5 @@
+Detections,Tracker,HOTA,DetA,AssA,LocA,MOTA,IDF1,IDSW,FP,FN,MT,ML,Frag,GT identities,Predicted identities,"Tracker (ms/image, crop)"
+Faster R-CNN,DeepSORT,0.6530,0.7082,0.6032,0.8506,0.8429,0.7913,48,106,514,27,12,76,56,56,176.3
+Faster R-CNN,ByteTrack,0.6838,0.7191,0.6518,0.8493,0.8641,0.8407,32,112,434,31,9,80,56,56,4.5
+Annotated boxes,DeepSORT,0.8639,0.9657,0.7728,0.9998,0.9551,0.8432,53,0,138,41,9,22,56,54,182.3
+Annotated boxes,ByteTrack,0.9079,0.9873,0.8348,0.9998,0.9826,0.8925,30,0,44,46,7,14,56,51,4.5

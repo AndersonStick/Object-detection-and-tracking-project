@@ -1,0 +1,19 @@
+# Settings shared by both trackers (notebook Section 4.1)
+video: Dataset/Videos/best_video.mp4      # 1,788 frames, 30.01 FPS, 1920 x 1200 px
+detector: "Faster R-CNN, checkpoint of configs/faster_rcnn_train.yaml"
+detector_score_thresh: 0.10   # DET_MIN_SCORE: lowest score kept (only ByteTrack's second association uses 0.10-0.25)
+detections_per_img: 300
+track_score: 0.25             # TRACK_SCORE: high-confidence threshold = detection operating point (Section 3)
+track_memory: 30              # TRACK_MEMORY: frames a lost track is kept alive (1 s at 30 FPS), both trackers
+max_frames: null              # MAX_FRAMES: null = whole video
+box_postprocessing: "clip to the frame, drop boxes < 2 px wide or high"
+reported_box: "box of the detection matched in the frame (both trackers)"
+mot_format: "frame (1-based), id, bb_left, bb_top, bb_width, bb_height, conf, -1, -1, -1"
+output_video:
+  trail_length: 40            # last positions drawn per identity
+  codec: "H.264 (ffmpeg libx264, preset veryfast, crf 23, yuv420p)"
+indicators_without_gt:        # Section 4.6
+  short_track_frames: 15
+  fragmentation_max_gap_frames: 30
+  fragmentation_max_dist_box_diagonals: 2.0
+  density_radius_bee_lengths: 2.5

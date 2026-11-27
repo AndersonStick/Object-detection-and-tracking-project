@@ -1,0 +1,14 @@
+Quantity,Value
+annotated_images,305
+annotated_boxes,26891
+boxes_per_image_mean,88.2
+values_per_label_line,9
+same_scene_corr_median,0.89
+same_frame_score_best,0.10
+same_frame_score_median,0.07
+match_threshold,0.5
+images_matched,0
+control_frame,894
+control_found_at_frame,894
+control_score,1.00
+conclusion,no ground truth available for best_video.mp4

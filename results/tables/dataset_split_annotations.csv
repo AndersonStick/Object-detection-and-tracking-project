@@ -1,0 +1,7 @@
+Split,Images in split,Subset,Boxes,Values per label line
+train,902,continuous,18216,9
+train,902,tiled,8796,5
+val,194,continuous,4479,9
+val,194,tiled,1754,5
+test,194,continuous,4196,9
+test,194,tiled,1844,5

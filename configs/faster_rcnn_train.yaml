@@ -1,0 +1,20 @@
+# Faster R-CNN training (notebook Section 3.2, flag RETRAIN_FRCNN)
+model: torchvision.models.detection.fasterrcnn_resnet50_fpn
+pretrained_weights: DEFAULT   # COCO weights from torchvision
+num_classes: 2                # background + bee (FastRCNNPredictor replaces the box head)
+train_split: Output/split/train   # original images; four-point annotations -> enclosing axis-aligned box
+input_size: "original resolution (target_size=None); torchvision rescales internally (shorter side 800, longer side <= 1333)"
+pixel_scaling: "RGB / 255"
+epochs: 10
+batch_size: 4
+shuffle: true
+num_workers: 2
+optimizer:
+  type: SGD
+  lr: 0.005
+  momentum: 0.9
+  weight_decay: 0.0005
+lr_scheduler: none
+checkpoint_used: Output/FasterRCNN_Original/faster_rcnn_bee_original.pth   # state_dict after the last (10th) epoch
+loss_log: Output/FasterRCNN_Original/loss_history.csv
+cpu_fallback: "320 x 320 images, random subset of 40 training images (debugging only)"

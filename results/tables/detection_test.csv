@@ -1,0 +1,2 @@
+Model,mAP50,mAP50-95,Precision,Recall,F1,TP,FP,FN,ms/image,Device
+Faster R-CNN,0.929,0.6277,0.9166,0.9205,0.9186,5560,506,480,6068.2,CPU
