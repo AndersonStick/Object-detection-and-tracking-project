@@ -135,7 +135,7 @@ Vision/
 └── Output/                           everything written by the notebook (split, runs, weights, tracking, figures)
 ```
 
-Output videos and model weights: <Google Drive link>
+Output videos and model weights: [<Google Drive link>](https://drive.google.com/drive/folders/11B749OrdyrDf8ijTOMgpTmCzY6DVUJ1A?usp=sharing)
 
 ---
 
